@@ -1,0 +1,24 @@
+import sqlite3
+
+conn = sqlite3.connect('nid_data.db')
+cursor = conn.cursor()
+
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS users (
+    nid TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    birth_date TEXT NOT NULL
+)
+''')
+
+users = [
+    ('1234567890', 'জাহিদুল ইসলাম', '1990-01-01'),
+    ('0987654321', 'সুমাইয়া রহমান', '1985-05-15'),
+]
+
+cursor.executemany('INSERT OR IGNORE INTO users VALUES (?, ?, ?)', users)
+
+conn.commit()
+conn.close()
+
+print("ডাটাবেস তৈরি ও ডাটা ইন্সার্ট সম্পন্ন!")
